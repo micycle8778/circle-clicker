@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dyrsbft601uyw"]
+[gd_scene load_steps=11 format=3 uid="uid://dyrsbft601uyw"]
 
 [ext_resource type="Script" uid="uid://cjlfvqv5oijm2" path="res://game/game.gd" id="1_l1rk1"]
 [ext_resource type="Script" uid="uid://bpsgabaevwuhc" path="res://game/score_label.gd" id="2_vasa2"]
@@ -16,6 +16,106 @@ spacing_bottom = -15
 [sub_resource type="FontVariation" id="FontVariation_dakft"]
 variation_transform = Transform2D(0.9, 0.25, 0.08, 1, 0, 0)
 spacing_bottom = -15
+
+[sub_resource type="Animation" id="Animation_4fuuu"]
+resource_name = "game_over"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Game:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5, 2.5),
+"transitions": PackedFloat32Array(0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector2(-448, 166), Vector2(338, 166), Vector2(338, 166), Vector2(1945, 166)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Over:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5, 2.5),
+"transitions": PackedFloat32Array(0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector2(1253, 287), Vector2(483, 287), Vector2(483, 287), Vector2(-1070, 287)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.19614607, 1),
+"update": 0,
+"values": [Vector2(0, -648), Vector2(0, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_anim_game_over_sequence_end"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_dxrkv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Game:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-448, 166)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Over:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1253, 287)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -648)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dakft"]
+_data = {
+&"RESET": SubResource("Animation_dxrkv"),
+&"game_over": SubResource("Animation_4fuuu")
+}
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_l1rk1")
@@ -41,9 +141,9 @@ limit_right = 576
 limit_bottom = 324
 script = ExtResource("4_4fuuu")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+[node name="ScoreLabel" type="Label" parent="HUD"]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,7 +160,7 @@ text = "1727"
 horizontal_alignment = 1
 script = ExtResource("2_vasa2")
 
-[node name="Clock" type="Label" parent="CanvasLayer"]
+[node name="Clock" type="Label" parent="HUD"]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,7 +182,7 @@ script = ExtResource("3_h7iqs")
 big_clock_exp = 0.35
 duration = 25.0
 
-[node name="BigClock" type="Label" parent="CanvasLayer"]
+[node name="BigClock" type="Label" parent="HUD"]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 15
@@ -100,4 +200,57 @@ text = "9"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="timeout" from="CanvasLayer/Clock" to="." method="_on_clock_timeout"]
+[node name="GameOverSequence" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="GameOverSequence"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -648.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.46666667)
+
+[node name="Game" type="Label" parent="GameOverSequence"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1024.0
+offset_top = -158.0
+offset_right = -656.9995
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 128
+text = "GAME	"
+
+[node name="Over" type="Label" parent="GameOverSequence"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 677.0
+offset_top = -37.0
+offset_right = 1011.001
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 128
+text = "OVER"
+
+[node name="GameOverAnimation" type="AnimationPlayer" parent="GameOverSequence"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_dakft")
+}
+autoplay = "RESET"
+
+[connection signal="timeout" from="HUD/Clock" to="." method="_on_clock_timeout"]

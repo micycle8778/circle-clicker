@@ -2,16 +2,29 @@
 
 [ext_resource type="Script" uid="uid://bcsn74ejhws0n" path="res://results_screen/results_screen.gd" id="1_c51bt"]
 
-[node name="ResultsScreen" type="Control"]
+[node name="ResultsScreen" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_c51bt")
+
+[node name="Parent" type="Control" parent="."]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_c51bt")
 
-[node name="Label" type="Label" parent="."]
+[node name="ColorRect" type="ColorRect" parent="Parent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+
+[node name="Label" type="Label" parent="Parent"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -24,21 +37,21 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 96
 text = "GAME OVER"
 
-[node name="ScoreLabel" type="Label" parent="."]
+[node name="ScoreLabel" type="Label" parent="Parent"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -183.5
+offset_left = -209.5
 offset_top = 174.0
-offset_right = 183.5
+offset_right = 209.5
 offset_bottom = 262.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 64
 text = "SCORE: 99999"
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="Parent"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -51,4 +64,4 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 48
 text = "Play Again"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Parent/Button" to="." method="_on_button_pressed"]

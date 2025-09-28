@@ -48,7 +48,11 @@ func _on_circle_clicked(circle: Circle) -> void:
 	
 	_spawn_circle()
 
-
 func _on_clock_timeout() -> void:
 	Autoload.score = score_label.score
-	get_tree().change_scene_to_file("res://results_screen/results_screen.tscn")
+	%GameOverAnimation.play("game_over")
+
+func _anim_game_over_sequence_end() -> void:
+	var results_screen_scene: PackedScene = load("res://results_screen/results_screen.tscn")
+	var results_screen = results_screen_scene.instantiate()
+	get_tree().root.add_child(results_screen)
