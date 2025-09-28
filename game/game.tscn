@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dyrsbft601uyw"]
+[gd_scene load_steps=8 format=3 uid="uid://dyrsbft601uyw"]
 
 [ext_resource type="Script" uid="uid://cjlfvqv5oijm2" path="res://game/game.gd" id="1_l1rk1"]
 [ext_resource type="Script" uid="uid://bpsgabaevwuhc" path="res://game/score_label.gd" id="2_vasa2"]
@@ -8,6 +8,14 @@
 [sub_resource type="FontVariation" id="FontVariation_4fuuu"]
 variation_transform = Transform2D(0.9, 0.25, 0.08, 1, 0, 0)
 spacing_glyph = -15
+
+[sub_resource type="FontVariation" id="FontVariation_dxrkv"]
+variation_transform = Transform2D(0.9, 0.25, 0.08, 1, 0, 0)
+spacing_bottom = -15
+
+[sub_resource type="FontVariation" id="FontVariation_dakft"]
+variation_transform = Transform2D(0.9, 0.25, 0.08, 1, 0, 0)
+spacing_bottom = -15
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_l1rk1")
@@ -54,12 +62,42 @@ script = ExtResource("2_vasa2")
 
 [node name="Clock" type="Label" parent="CanvasLayer"]
 unique_name_in_owner = true
-offset_left = 928.0
-offset_right = 1151.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 36
-text = "Time Left: 45"
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_right = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(1152, 648)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = SubResource("FontVariation_dxrkv")
+theme_override_font_sizes/font_size = 96
+text = "25"
+horizontal_alignment = 2
+vertical_alignment = 2
 script = ExtResource("3_h7iqs")
+big_clock_exp = 0.35
 duration = 25.0
+
+[node name="BigClock" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 401)
+theme_override_colors/font_color = Color(1, 1, 1, 0.0627451)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.40392157)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = SubResource("FontVariation_dakft")
+theme_override_font_sizes/font_size = 600
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="CanvasLayer/Clock" to="." method="_on_clock_timeout"]
