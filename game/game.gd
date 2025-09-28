@@ -1,12 +1,15 @@
 class_name Game
 extends Node2D
 
+const CENTER_OF_SCREEN: Vector2 = Vector2(576, 324)
+
 static var instance: Game
 
 signal circle_clicked(circle: Circle)
 
 @export_range(0, 1000, 1.) var score_per_click: float = 100 
 @export_range(0, 100, 1.) var starting_circle_count: float = 20
+@export_range(0, 60, .25) var camera_kick_strength: float = 20
 
 @onready var score_label: ScoreLabel = %ScoreLabel
 @onready var spawn_region: Control = %SpawnRegion
@@ -37,8 +40,12 @@ func _ready() -> void:
 	
 	circle_clicked.connect(_on_circle_clicked)
 
-func _on_circle_clicked(_circle: Circle) -> void:
+func _on_circle_clicked(circle: Circle) -> void:
 	score_label.score += int(score_per_click * randf_range(.9, 1.1))
+	
+	var v := circle.position - CENTER_OF_SCREEN
+	%Camera2D.offset = v.normalized() * camera_kick_strength
+	
 	_spawn_circle()
 
 
