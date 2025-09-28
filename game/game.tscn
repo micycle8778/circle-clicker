@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://dyrsbft601uyw"]
+[gd_scene load_steps=6 format=3 uid="uid://dyrsbft601uyw"]
 
 [ext_resource type="Script" uid="uid://cjlfvqv5oijm2" path="res://game/game.gd" id="1_l1rk1"]
 [ext_resource type="Script" uid="uid://bpsgabaevwuhc" path="res://game/score_label.gd" id="2_vasa2"]
 [ext_resource type="Script" uid="uid://iw3u453hvp24" path="res://game/clock.gd" id="3_h7iqs"]
 [ext_resource type="Script" uid="uid://bxr6x8l1nrwkx" path="res://game/camera.gd" id="4_4fuuu"]
+
+[sub_resource type="FontVariation" id="FontVariation_4fuuu"]
+variation_transform = Transform2D(0.9, 0.25, 0.08, 1, 0, 0)
+spacing_glyph = -15
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_l1rk1")
@@ -33,10 +37,19 @@ script = ExtResource("4_4fuuu")
 
 [node name="ScoreLabel" type="Label" parent="CanvasLayer"]
 unique_name_in_owner = true
-offset_right = 156.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 36
-text = "Score: 15"
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset = Vector2(576, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 60
+theme_override_fonts/font = SubResource("FontVariation_4fuuu")
+theme_override_font_sizes/font_size = 192
+text = "1727"
+horizontal_alignment = 1
 script = ExtResource("2_vasa2")
 
 [node name="Clock" type="Label" parent="CanvasLayer"]
