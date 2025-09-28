@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="20.149082mm"
+   height="52.652mm"
+   viewBox="0 0 20.149082 52.652002"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="circle_particle.svg"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.8284271"
+     inkscape:cx="44.547727"
+     inkscape:cy="116.49584"
+     inkscape:window-width="1874"
+     inkscape:window-height="986"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-86.380073,-173.53867)">
+    <path
+       style="fill:#ffffff;stroke:none;stroke-width:4.99999"
+       id="path2"
+       sodipodi:type="arc"
+       sodipodi:cx="96.454613"
+       sodipodi:cy="199.86462"
+       sodipodi:rx="26.326042"
+       sodipodi:ry="26.326042"
+       sodipodi:start="1.3962634"
+       sodipodi:end="1.7453293"
+       sodipodi:arc-type="slice"
+       d="m 101.02608,225.79071 a 26.326042,26.326042 0 0 1 -9.142938,0 l 4.571471,-25.92609 z" />
+  </g>
+</svg>

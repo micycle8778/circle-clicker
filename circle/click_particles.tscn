@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://brf1t23yjjhhn"]
+
+[ext_resource type="Texture2D" uid="uid://cw1ldccx40owt" path="res://circle/circle_particle.svg" id="1_12f8s"]
+[ext_resource type="Script" uid="uid://cu2o2sdkrd3sc" path="res://circle/click_particles.gd" id="2_c3egf"]
+
+[sub_resource type="Curve" id="Curve_c3egf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5037037, 0), -0.7926963, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wsekb"]
+offsets = PackedFloat32Array(0.26229507, 0.41393444)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="ClickParticles" type="CPUParticles2D"]
+modulate = Color(1, 1, 0.18039216, 1)
+emitting = false
+amount = 12
+texture = ExtResource("1_12f8s")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 369.88
+initial_velocity_max = 520.56
+damping_min = 100.0
+damping_max = 100.0
+angle_min = 30.0
+angle_max = 30.0
+scale_amount_min = 0.25
+scale_amount_max = 0.7
+scale_amount_curve = SubResource("Curve_c3egf")
+color_ramp = SubResource("Gradient_wsekb")
+script = ExtResource("2_c3egf")
